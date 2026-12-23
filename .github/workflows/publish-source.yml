@@ -11,9 +11,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download and unpack TrafficLens bundle
+        shell: bash
         run: |
-          curl -L --fail --retry 3 --retry-delay 2 -o /tmp/trafficlens.zip "https://aka.doubaocdn.com/s/6Qo3y5pQWv"
-          unzip -q /tmp/trafficlens.zip -d /tmp/trafficlens_repo
+          set +e
+          curl -L --fail --retry 2 --retry-delay 2 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -o /tmp/trafficlens.zip "https://aka.doubaocdn.com/s/6Qo3y5pQWv" > /tmp/download.log 2>&1
+          code=$?
+          echo "curl exit=$code"
+          cat /tmp/download.log
+          if [ $code -ne 0 ]; then
+            { echo "curl exit=$code"; cat /tmp/download.log; } > publish_error.log
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add publish_error.log
+            git commit -m "log bundle download error"
+            git push origin HEAD:main
+            exit 1
+          fi
+          unzip -q /tmp/trafficlens.zip -d /tmp/trafficlens_repo || { echo "unzip failed"; exit 1; }
           cp -a /tmp/trafficlens_repo/. .
           rm -rf .github
           git config user.name "github-actions[bot]"
