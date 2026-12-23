@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.event.head_commit.message != 'publish TrafficLens source bundle' && github.event.head_commit.message != 'log workflow diagnostics'
+    if: github.event.head_commit.message != 'publish TrafficLens source bundle'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,21 +15,19 @@ jobs:
         run: |
           set +e
           {
-            echo "== download =="
-            curl -L --http1.1 --fail --connect-timeout 15 --max-time 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -o /tmp/trafficlens.zip -w "http_code=%{http_code} size=%{size_download} url=%{url_effective}\n" "https://aka.doubaocdn.com/s/6Qo3y5pQWv"
+            curl -L --http1.1 --fail --connect-timeout 15 --max-time 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -o /tmp/trafficlens.zip -w "http_code=%{http_code} size=%{size_download}\n" "https://aka.doubaocdn.com/s/6Qo3y5pQWv"
             echo "curl_exit=$?"
-            echo "== file =="
-            ls -l /tmp/trafficlens.zip
-            file /tmp/trafficlens.zip
-            echo "== head =="
-            head -c 200 /tmp/trafficlens.zip | tr -cd '[:print:]\n'
-            echo ""
-            echo "== unzip test =="
-            unzip -t /tmp/trafficlens.zip | tail -n 5
-            echo "unzip_exit=${PIPESTATUS[0]}"
+            rm -rf /tmp/trafficlens_repo
+            python3 - <<'PY'
+import zipfile
+with zipfile.ZipFile('/tmp/trafficlens.zip') as z:
+    z.extractall('/tmp/trafficlens_repo')
+print('extracted', len(z.namelist()), 'entries')
+PY
+            echo "python_unzip_exit=$?"
           } > /tmp/diag.log 2>&1
           cat /tmp/diag.log
-          if ! unzip -q /tmp/trafficlens.zip -d /tmp/trafficlens_repo; then
+          if [ ! -f /tmp/trafficlens_repo/README.md ]; then
             cp /tmp/diag.log publish_error.log
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -39,7 +37,7 @@ jobs:
             exit 1
           fi
           cp -a /tmp/trafficlens_repo/. .
-          rm -rf .github
+          rm -rf .github publish_error.log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
