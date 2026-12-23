@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.event.head_commit.message != 'publish TrafficLens source bundle'
+    if: github.event.head_commit.message != 'publish TrafficLens source bundle' && github.event.head_commit.message != 'log workflow diagnostics'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,20 +14,30 @@ jobs:
         shell: bash
         run: |
           set +e
-          curl -L --fail --retry 2 --retry-delay 2 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -o /tmp/trafficlens.zip "https://aka.doubaocdn.com/s/6Qo3y5pQWv" > /tmp/download.log 2>&1
-          code=$?
-          echo "curl exit=$code"
-          cat /tmp/download.log
-          if [ $code -ne 0 ]; then
-            { echo "curl exit=$code"; cat /tmp/download.log; } > publish_error.log
+          {
+            echo "== download =="
+            curl -L --http1.1 --fail --connect-timeout 15 --max-time 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -o /tmp/trafficlens.zip -w "http_code=%{http_code} size=%{size_download} url=%{url_effective}\n" "https://aka.doubaocdn.com/s/6Qo3y5pQWv"
+            echo "curl_exit=$?"
+            echo "== file =="
+            ls -l /tmp/trafficlens.zip
+            file /tmp/trafficlens.zip
+            echo "== head =="
+            head -c 200 /tmp/trafficlens.zip | tr -cd '[:print:]\n'
+            echo ""
+            echo "== unzip test =="
+            unzip -t /tmp/trafficlens.zip | tail -n 5
+            echo "unzip_exit=${PIPESTATUS[0]}"
+          } > /tmp/diag.log 2>&1
+          cat /tmp/diag.log
+          if ! unzip -q /tmp/trafficlens.zip -d /tmp/trafficlens_repo; then
+            cp /tmp/diag.log publish_error.log
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add publish_error.log
-            git commit -m "log bundle download error"
-            git push origin HEAD:main
+            git commit -m "log workflow diagnostics" || true
+            git push origin HEAD:main 2>&1 || true
             exit 1
           fi
-          unzip -q /tmp/trafficlens.zip -d /tmp/trafficlens_repo || { echo "unzip failed"; exit 1; }
           cp -a /tmp/trafficlens_repo/. .
           rm -rf .github
           git config user.name "github-actions[bot]"
