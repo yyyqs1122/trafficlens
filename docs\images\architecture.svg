@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f9ff"/>
+      <stop offset="1" stop-color="#eef3f9"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="620" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="7" fill="url(#head)"/>
+
+  <text x="36" y="48" font-size="27" font-weight="700" fill="#0f172a">TrafficLens 系统架构与数据流</text>
+  <text x="36" y="74" font-size="14" fill="#64748b">在 Ultralytics YOLO11 + ByteTrack 之上构建的可配置交通分析层</text>
+  <rect x="1088" y="30" width="156" height="30" rx="15" fill="#e0f2fe" stroke="#7dd3fc"/>
+  <text x="1166" y="50" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0369a1">Python · CPU · MIT</text>
+
+  <!-- Input -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="108" width="205" height="210" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  </g>
+  <rect x="30" y="108" width="205" height="38" rx="16" fill="#e2e8f0"/>
+  <rect x="30" y="130" width="205" height="16" fill="#e2e8f0"/>
+  <text x="48" y="133" font-size="14.5" font-weight="700" fill="#334155">输入</text>
+  <text x="48" y="176" font-size="12.5" font-weight="600" fill="#0f172a">道路视频</text>
+  <text x="48" y="196" font-size="11.5" fill="#64748b">vehicles.mp4 · 3840×2160</text>
+  <text x="48" y="214" font-size="11.5" fill="#64748b">25 fps · 21.52 s · 538 帧</text>
+  <line x1="48" y1="230" x2="217" y2="230" stroke="#e2e8f0"/>
+  <text x="48" y="253" font-size="12.5" font-weight="600" fill="#0f172a">场景配置 YAML</text>
+  <text x="48" y="273" font-size="11.5" fill="#64748b">6 条车道多边形 · 2 条断面</text>
+  <text x="48" y="291" font-size="11.5" fill="#64748b">4 点单应矩阵 · 分车道限速</text>
+
+  <!-- Upstream -->
+  <g filter="url(#shadow)">
+    <rect x="282" y="108" width="252" height="210" rx="16" fill="#ffffff" stroke="#bfdbfe"/>
+  </g>
+  <rect x="282" y="108" width="252" height="38" rx="16" fill="#dbeafe"/>
+  <rect x="282" y="130" width="252" height="16" fill="#dbeafe"/>
+  <text x="300" y="133" font-size="14.5" font-weight="700" fill="#1d4ed8">上游开源底座（直接复用）</text>
+  <text x="300" y="178" font-size="13" font-weight="700" fill="#0f172a">Ultralytics YOLO11n</text>
+  <text x="300" y="197" font-size="11.5" fill="#64748b">COCO 预训练检测器 · imgsz 960</text>
+  <text x="300" y="215" font-size="11.5" fill="#64748b">仅保留 4 类：car / truck / bus / motorcycle</text>
+  <line x1="300" y1="231" x2="516" y2="231" stroke="#e2e8f0"/>
+  <text x="300" y="255" font-size="13" font-weight="700" fill="#0f172a">ByteTrack 多目标跟踪</text>
+  <text x="300" y="274" font-size="11.5" fill="#64748b">persist=True，输出稳定 track_id</text>
+  <text x="300" y="292" font-size="11.5" fill="#64748b">检测框 xyxy + 类别 + 置信度</text>
+
+  <!-- Extension -->
+  <g filter="url(#shadow)">
+    <rect x="578" y="92" width="410" height="346" rx="18" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+  </g>
+  <rect x="578" y="92" width="410" height="44" rx="18" fill="#ccfbf1"/>
+  <rect x="578" y="116" width="410" height="20" fill="#ccfbf1"/>
+  <text x="596" y="120" font-size="15" font-weight="700" fill="#0f766e">TrafficLens 功能扩展层（本项目的核心实现）</text>
+
+  <g font-size="12" fill="#0f172a">
+    <rect x="596" y="152" width="374" height="40" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+    <circle cx="616" cy="172" r="10" fill="#14b8a6"/><text x="616" y="176" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">1</text>
+    <text x="636" y="177" font-weight="600">多车道归属：包围盒底边中点 + 射线法</text>
+
+    <rect x="596" y="200" width="374" height="40" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+    <circle cx="616" cy="220" r="10" fill="#14b8a6"/><text x="616" y="224" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">2</text>
+    <text x="636" y="225" font-weight="600">双断面双向过线：按 (track_id, line_id) 去重</text>
+
+    <rect x="596" y="248" width="374" height="40" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+    <circle cx="616" cy="268" r="10" fill="#14b8a6"/><text x="616" y="272" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">3</text>
+    <text x="636" y="273" font-weight="600">地面单应映射测速：时间窗位移 + EMA 平滑</text>
+
+    <rect x="596" y="296" width="374" height="40" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+    <circle cx="616" cy="316" r="10" fill="#14b8a6"/><text x="616" y="320" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">4</text>
+    <text x="636" y="321" font-weight="600">拥堵指数 0–100：密度 0.55 + 速度亏损 0.45</text>
+
+    <rect x="596" y="344" width="374" height="40" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+    <circle cx="616" cy="364" r="10" fill="#14b8a6"/><text x="616" y="368" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">5</text>
+    <text x="636" y="369" font-weight="600">规则告警：超速（连续帧 + 近端过滤）/ 逆行</text>
+  </g>
+  <text x="596" y="414" font-size="11.5" fill="#64748b">输出统一结果对象：active_boxes / row / events / summary</text>
+
+  <!-- Outputs -->
+  <g filter="url(#shadow)">
+    <rect x="1012" y="92" width="238" height="346" rx="18" fill="#ffffff" stroke="#ddd6fe"/>
+  </g>
+  <rect x="1012" y="92" width="238" height="44" rx="18" fill="#ede9fe"/>
+  <rect x="1012" y="116" width="238" height="20" fill="#ede9fe"/>
+  <text x="1030" y="120" font-size="15" font-weight="700" fill="#6d28d9">输出与交互</text>
+
+  <rect x="1030" y="152" width="202" height="56" rx="10" fill="#faf5ff" stroke="#d8b4fe"/>
+  <text x="1044" y="176" font-size="12.5" font-weight="700" fill="#4c1d95">标注演示视频</text>
+  <text x="1044" y="195" font-size="11" fill="#64748b">H.264 · 1280×720 · 25 fps</text>
+
+  <rect x="1030" y="218" width="202" height="56" rx="10" fill="#faf5ff" stroke="#d8b4fe"/>
+  <text x="1044" y="242" font-size="12.5" font-weight="700" fill="#4c1d95">离线 HTML 看板</text>
+  <text x="1044" y="261" font-size="11" fill="#64748b">KPI · SVG 时序 · 事件跳转视频</text>
+
+  <rect x="1030" y="284" width="202" height="56" rx="10" fill="#faf5ff" stroke="#d8b4fe"/>
+  <text x="1044" y="308" font-size="12.5" font-weight="700" fill="#4c1d95">结构化数据</text>
+  <text x="1044" y="327" font-size="11" fill="#64748b">events / frames.csv · summary.json</text>
+
+  <rect x="1030" y="350" width="202" height="56" rx="10" fill="#faf5ff" stroke="#d8b4fe"/>
+  <text x="1044" y="374" font-size="12.5" font-weight="700" fill="#4c1d95">Flask Web 工作台</text>
+  <text x="1044" y="393" font-size="11" fill="#64748b">上传视频 · 进度轮询 · 报告查看</text>
+
+  <!-- Arrows -->
+  <line x1="235" y1="213" x2="274" y2="213" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="534" y1="213" x2="570" y2="213" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="988" y1="213" x2="1004" y2="213" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Support layer -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="470" width="1220" height="118" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  </g>
+  <text x="50" y="498" font-size="12.5" font-weight="700" fill="#475569">工程支撑与可复现材料</text>
+  <g font-size="11.5" fill="#475569">
+    <rect x="50" y="514" width="275" height="54" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="64" y="536" font-size="12" font-weight="700" fill="#0f172a">configs/highway_1280.yaml</text>
+    <text x="64" y="554">六车道场景配置（可替换为自定义场景）</text>
+
+    <rect x="341" y="514" width="275" height="54" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="355" y="536" font-size="12" font-weight="700" fill="#0f172a">experiments/</text>
+    <text x="355" y="554">参数扫描 · 合成测速实验 · 人工真值</text>
+
+    <rect x="632" y="514" width="275" height="54" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="646" y="536" font-size="12" font-weight="700" fill="#0f172a">tests/</text>
+    <text x="646" y="554">60 项 pytest 单元测试（几何/分析/配置/Web）</text>
+
+    <rect x="923" y="514" width="307" height="54" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="937" y="536" font-size="12" font-weight="700" fill="#0f172a">tools/</text>
+    <text x="937" y="554">素材下载 · 抽帧核查 · 人工计数复核图</text>
+  </g>
+
+  <text x="36" y="609" font-size="10.5" fill="#94a3b8">TrafficLens v1.0 · 基于 Ultralytics YOLO11 与 ByteTrack 的功能扩展 · 仅用于课程实践与工程演示</text>
+</svg>

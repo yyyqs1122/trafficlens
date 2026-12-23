@@ -1,0 +1,11 @@
+﻿event_id,type,frame,time_sec,track_id,class_name,line_id,zone_id,direction,speed_kmh,x,y,detail
+1,crossing,33,1.32,3,car,LA,L3,Toward,94.1,488.2,560.0,u=0.74
+2,crossing,38,1.52,2,truck,LA,L1,Toward,61.8,289.4,560.0,u=0.29
+3,crossing,42,1.68,6,car,LA,L3,Toward,92.3,500.1,560.0,u=0.77
+4,crossing,58,2.32,13,car,RB,R3,Away,92.8,1046.7,520.0,u=0.76
+5,crossing,236,9.44,10,car,LA,L2,Toward,85.2,342.3,560.0,u=0.41
+6,crossing,374,14.96,15,car,LA,L1,Toward,80.6,295.0,560.0,u=0.31
+7,speeding,395,15.8,33,car,,R3,,109.4,1151.0,569.1,109.4 > 85+10 km/h
+8,crossing,402,16.08,33,car,RB,R3,Away,109.1,1077.4,520.0,u=0.83
+9,crossing,450,18.0,25,truck,LA,L2,Toward,61.4,302.8,560.0,u=0.32
+10,crossing,513,20.52,32,car,LA,L2,Toward,70.3,389.2,560.0,u=0.52

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trafficlens"
+version = "1.0.0"
+description = "Configurable multi-lane vehicle counting, speed estimation and congestion analytics built on Ultralytics YOLO11 + ByteTrack."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "TrafficLens Contributors" }]
+dependencies = [
+    "ultralytics>=8.3",
+    "opencv-python-headless>=4.8",
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+    "lap>=0.5.12",
+    "Flask>=3.0",
+    "imageio-ffmpeg>=0.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "python-docx>=1.1"]
+
+[project.scripts]
+trafficlens = "trafficlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+trafficlens = ["web_assets/*.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

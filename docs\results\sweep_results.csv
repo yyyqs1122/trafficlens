@@ -1,0 +1,7 @@
+﻿run_id,imgsz,conf,counted,abs_error,exact_total,car,truck,toward,away,by_class_exact,by_direction_exact,alerts_speeding,alerts_wrong_way,avg_speed_kmh,max_speed_kmh,peak_congestion,peak_level,elapsed_sec,processing_fps,inference_fps,avg_frame_ms,avg_inference_ms,cached
+imgsz_480_conf_035,480,0.35,9,0,True,7,2,7,2,True,True,2,0,68.8,92.7,34.2,Slow,29.637,18.153,52.427,33.7,19.07,False
+imgsz_640_conf_015,640,0.15,9,0,True,7,2,7,2,True,True,2,0,63.0,96.6,43.6,Slow,34.553,15.57,36.242,42.34,27.59,False
+imgsz_640_conf_025,640,0.25,9,0,True,7,2,7,2,True,True,2,0,64.0,96.6,42.8,Slow,34.332,15.67,36.515,41.91,27.39,False
+imgsz_640_conf_035,640,0.35,9,0,True,7,2,7,2,True,True,2,0,65.6,96.9,34.0,Slow,34.26,15.704,36.777,41.77,27.19,False
+imgsz_640_conf_050,640,0.5,9,0,True,7,2,7,2,True,True,1,0,69.4,92.8,33.7,Slow,33.792,15.921,37.073,41.6,26.97,False
+imgsz_960_conf_035,960,0.35,9,0,True,7,2,7,2,True,True,1,0,61.8,83.4,43.1,Slow,45.248,11.89,20.745,62.83,48.21,False

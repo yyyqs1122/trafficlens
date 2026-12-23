@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrafficLens · 多车道交通智能分析工作台</title>
+<style>
+  :root {
+    --bg:#07101d; --panel:rgba(14,26,45,.82); --panel-2:rgba(9,19,34,.72); --line:rgba(124,153,193,.16); --line-strong:rgba(124,153,193,.30);
+    --text:#eaf2fc; --muted:#8297b3; --soft:#b7c7db; --cyan:#38bdf8; --blue:#3b82f6; --green:#4ade80; --amber:#fbbf24; --red:#fb7185; --violet:#a78bfa;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; min-height:100vh; color:var(--text); font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif; font-size:14px; line-height:1.6;
+    background:
+      radial-gradient(1000px 560px at 4% -6%, rgba(56,189,248,.20), transparent 62%),
+      radial-gradient(900px 520px at 92% 0%, rgba(124,58,237,.17), transparent 60%),
+      linear-gradient(180deg,#07101d 0%,#0a1526 55%,#07101d 100%);
+  }
+  a { color:inherit; }
+  .wrap { max-width:1280px; margin:0 auto; padding:24px 26px 46px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:42px; }
+  .brand { display:flex; align-items:center; gap:11px; font-size:18px; font-weight:750; letter-spacing:.01em; }
+  .logo { width:36px; height:36px; border-radius:11px; background:linear-gradient(140deg,#38bdf8,#2563eb 55%,#7c3aed); display:grid; place-items:center; box-shadow:0 10px 28px rgba(56,189,248,.34); }
+  .logo svg { width:22px; height:22px; }
+  .brand small { color:var(--muted); font-size:11.5px; font-weight:500; letter-spacing:.10em; margin-left:4px; }
+  .nav { display:flex; align-items:center; gap:8px; }
+  .nav a, .nav span.pill { font-size:12.5px; color:var(--soft); text-decoration:none; padding:7px 12px; border-radius:9px; border:1px solid transparent; transition:.16s ease; white-space:nowrap; }
+  .nav a:hover { color:var(--text); background:rgba(255,255,255,.05); border-color:var(--line); }
+  .nav .pill { border-color:var(--line); background:rgba(14,26,45,.7); color:#9fdfff; font-size:11.5px; }
+  .hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:center; gap:34px; margin-bottom:34px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:11.5px; letter-spacing:.16em; font-weight:700; color:var(--cyan); margin-bottom:14px; }
+  .eyebrow i { width:22px; height:1px; background:var(--cyan); display:inline-block; }
+  h1 { margin:0 0 16px; font-size:44px; line-height:1.22; letter-spacing:-.025em; font-weight:760; }
+  h1 em { font-style:normal; background:linear-gradient(110deg,#7dd3fc,#38bdf8 35%,#a78bfa 85%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p.lead { color:var(--soft); font-size:15.5px; line-height:1.8; max-width:640px; margin:0 0 20px; }
+  .feature-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .feature-chips span { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#c6d6ea; background:rgba(14,26,45,.72); border:1px solid var(--line); padding:5px 10px; border-radius:99px; }
+  .feature-chips span::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--cyan); }
+  .hero-side { background:linear-gradient(160deg,rgba(16,32,56,.92),rgba(10,21,38,.82)); border:1px solid var(--line); border-radius:18px; padding:20px 20px 18px; box-shadow:0 24px 60px rgba(0,0,0,.26); }
+  .hero-side .hs-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .hero-side .hs-top span { color:var(--muted); font-size:11.5px; letter-spacing:.08em; }
+  .dot-live { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-size:11.5px; }
+  .dot-live::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(74,222,128,.12); }
+  .mini-stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .mini-stat { background:rgba(7,16,29,.55); border:1px solid var(--line); border-radius:11px; padding:11px 11px 10px; }
+  .mini-stat b { display:block; font-size:23px; line-height:1.15; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .mini-stat span { color:var(--muted); font-size:11px; }
+  .mini-stat.c1 b { color:#7dd3fc; } .mini-stat.c2 b { color:#86efac; } .mini-stat.c3 b { color:#fcd34d; }
+  .hero-side p { margin:13px 0 0; color:var(--muted); font-size:12px; line-height:1.65; }
+
+  .workspace { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:18px; align-items:start; margin-bottom:26px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:20px 20px 19px; box-shadow:0 24px 60px rgba(0,0,0,.18); backdrop-filter:blur(10px); }
+  .panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .panel-title { font-size:17px; font-weight:720; margin:0 0 3px; letter-spacing:.01em; }
+  .panel-sub { color:var(--muted); font-size:12px; margin:0; }
+  .mode-tabs { display:inline-flex; padding:3px; gap:3px; background:rgba(7,16,29,.65); border:1px solid var(--line); border-radius:10px; }
+  .mode-tab { border:0; background:transparent; color:var(--muted); font-family:inherit; font-size:12px; font-weight:600; padding:6px 12px; border-radius:8px; cursor:pointer; transition:.16s ease; white-space:nowrap; }
+  .mode-tab.active { background:rgba(56,189,248,.17); color:#c9efff; box-shadow:inset 0 0 0 1px rgba(56,189,248,.34); }
+  .dropzone { position:relative; border:1.5px dashed rgba(125,160,205,.36); border-radius:14px; background:linear-gradient(180deg,rgba(8,18,33,.65),rgba(11,24,43,.45)); padding:28px 18px 24px; text-align:center; cursor:pointer; transition:.18s ease; }
+  .dropzone:hover, .dropzone.drag { border-color:rgba(56,189,248,.75); background:rgba(14,34,58,.72); }
+  .dropzone.has-file { border-style:solid; border-color:rgba(74,222,128,.48); background:rgba(12,36,36,.36); }
+  .upload-icon { width:50px; height:50px; margin:0 auto 12px; border-radius:14px; display:grid; place-items:center; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.24); color:#7dd3fc; }
+  .upload-icon svg { width:24px; height:24px; }
+  .dropzone h3 { margin:0 0 5px; font-size:15.5px; font-weight:650; }
+  .dropzone p { margin:0; color:var(--muted); font-size:12px; }
+  .file-pill { display:none; margin-top:11px; color:#a7f3d0; font-size:12px; word-break:break-all; }
+  .dropzone.has-file .file-pill { display:block; }
+  .dropzone.has-file .drop-hint { display:none; }
+  .form-grid { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:12px; margin-top:15px; }
+  .field label { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:11.5px; margin-bottom:6px; }
+  .field label b { color:#cfe8fa; font-weight:650; font-variant-numeric:tabular-nums; }
+  .field input[type=range] { width:100%; accent-color:var(--cyan); cursor:pointer; height:4px; }
+  .field input[type=number] { width:100%; background:rgba(7,16,29,.75); border:1px solid var(--line); color:var(--text); border-radius:9px; padding:6px 9px; font-family:inherit; font-size:12.5px; outline:none; }
+  .field input[type=number]:focus { border-color:rgba(56,189,248,.6); }
+  .field small { display:block; color:#6d829f; font-size:10.5px; margin-top:4px; }
+  .actions-row { display:flex; align-items:center; gap:11px; margin-top:16px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:1px solid var(--line-strong); background:rgba(13,27,47,.8); color:var(--text); font-family:inherit; font-size:13px; font-weight:650; padding:10px 16px; border-radius:10px; text-decoration:none; cursor:pointer; transition:.18s ease; white-space:nowrap; }
+  .btn:hover { transform:translateY(-1px); border-color:rgba(56,189,248,.55); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+  .btn.primary { background:linear-gradient(135deg,#0ea5e9,#2563eb); border-color:transparent; box-shadow:0 10px 26px rgba(14,165,233,.26); }
+  .btn.primary:hover { box-shadow:0 14px 32px rgba(14,165,233,.36); }
+  .btn.ghost { background:rgba(7,16,29,.5); }
+  .btn.sm { font-size:12px; padding:8px 12px; border-radius:9px; }
+  .hint-line { color:#6f849f; font-size:11.5px; margin-top:11px; line-height:1.65; }
+  .sample-panel { display:none; }
+  .sample-panel.active { display:block; }
+  .upload-panel { display:block; }
+  .upload-panel.hidden { display:none; }
+  .sample-box { display:flex; gap:13px; align-items:flex-start; background:rgba(8,18,33,.55); border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin-bottom:12px; }
+  .sample-badge { flex:0 0 auto; width:40px; height:40px; border-radius:11px; background:rgba(167,139,250,.14); border:1px solid rgba(167,139,250,.3); display:grid; place-items:center; color:#c4b5fd; font-weight:750; font-size:13px; }
+  .sample-box h4 { margin:0 0 3px; font-size:13.5px; }
+  .sample-box p { margin:0; color:var(--muted); font-size:11.5px; line-height:1.65; }
+  .sample-facts { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:13px 0 14px; }
+  .sample-facts div { border:1px solid var(--line); border-radius:9px; background:rgba(7,16,29,.45); padding:8px 10px; font-size:11.5px; color:var(--soft); }
+  .sample-facts b { color:var(--text); font-weight:650; }
+
+  .progress-card { display:none; margin-top:15px; border:1px solid rgba(56,189,248,.28); background:rgba(8,22,39,.76); border-radius:13px; padding:14px 15px 13px; }
+  .progress-card.show { display:block; animation:fadeUp .25s ease both; }
+  .progress-top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:9px; }
+  .progress-top strong { font-size:12.5px; font-weight:650; }
+  .progress-top span { font-size:11.5px; color:#8fd8fa; font-variant-numeric:tabular-nums; }
+  .progress-track { height:7px; border-radius:99px; background:rgba(145,170,205,.16); overflow:hidden; }
+  .progress-fill { height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#0ea5e9,#38bdf8 55%,#a78bfa); transition:width .35s ease; }
+  .progress-meta { display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:11px; margin-top:7px; }
+  .result-box { display:none; margin-top:15px; border:1px solid rgba(74,222,128,.30); background:rgba(10,34,33,.42); border-radius:13px; padding:14px 15px; }
+  .result-box.show { display:block; animation:fadeUp .25s ease both; }
+  .result-box h4 { margin:0 0 4px; font-size:13.5px; color:#bbf7d0; }
+  .result-box p { margin:0 0 11px; color:var(--soft); font-size:12px; }
+  .result-stats { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+  .result-stats span { font-size:12px; color:var(--muted); }
+  .result-stats b { color:var(--text); font-size:15px; margin-right:3px; font-variant-numeric:tabular-nums; }
+  .error-box { display:none; margin-top:12px; border:1px solid rgba(251,113,133,.35); background:rgba(55,17,29,.46); color:#fecdd3; border-radius:11px; padding:10px 12px; font-size:12px; }
+  .error-box.show { display:block; }
+
+  .demo-preview { position:relative; border-radius:13px; overflow:hidden; border:1px solid var(--line); background:linear-gradient(140deg,#10243d,#0a1628); aspect-ratio:16/9; margin-bottom:14px; }
+  .demo-preview img { width:100%; height:100%; object-fit:cover; display:block; opacity:.94; transition:.3s ease; }
+  .demo-preview:hover img { transform:scale(1.015); }
+  .demo-preview::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(4,10,20,.05) 30%,rgba(4,10,20,.74) 100%); pointer-events:none; }
+  .preview-top { position:absolute; left:11px; top:11px; z-index:2; display:flex; gap:6px; }
+  .tag { font-size:10.5px; padding:3px 8px; border-radius:99px; background:rgba(5,13,24,.72); border:1px solid rgba(255,255,255,.12); color:#d5e5f7; backdrop-filter:blur(6px); }
+  .tag.live { color:#a7f3d0; border-color:rgba(74,222,128,.35); }
+  .preview-bottom { position:absolute; left:14px; right:14px; bottom:12px; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
+  .preview-bottom h3 { margin:0 0 2px; font-size:15px; font-weight:700; text-shadow:0 2px 12px rgba(0,0,0,.5); }
+  .preview-bottom p { margin:0; color:#c4d5e8; font-size:11.5px; text-shadow:0 2px 10px rgba(0,0,0,.5); }
+  .play-dot { flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:rgba(56,189,248,.92); color:#04101f; display:grid; place-items:center; box-shadow:0 8px 22px rgba(56,189,248,.4); }
+  .play-dot svg { width:16px; height:16px; margin-left:2px; }
+  .demo-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0 15px; }
+  .demo-stat { border:1px solid var(--line); background:rgba(7,16,29,.46); border-radius:10px; padding:8px 9px; }
+  .demo-stat b { display:block; font-size:18px; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .demo-stat span { color:var(--muted); font-size:10.5px; }
+  .demo-stat:nth-child(1) b { color:#7dd3fc; } .demo-stat:nth-child(2) b { color:#86efac; } .demo-stat:nth-child(3) b { color:#fcd34d; } .demo-stat:nth-child(4) b { color:#c4b5fd; }
+  .demo-actions { display:flex; gap:9px; flex-wrap:wrap; }
+  .demo-status { display:flex; align-items:center; gap:7px; margin-top:12px; color:#7f95b1; font-size:11.5px; }
+  .demo-status i { width:6px; height:6px; border-radius:50%; background:#64748b; }
+  .demo-status.ready i { background:var(--green); box-shadow:0 0 0 4px rgba(74,222,128,.10); }
+
+  .pipeline { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin-top:28px; }
+  .step-card { background:rgba(12,24,42,.68); border:1px solid var(--line); border-radius:14px; padding:15px 15px 14px; position:relative; overflow:hidden; }
+  .step-card::before { content:""; position:absolute; left:0; top:0; width:100%; height:2px; background:linear-gradient(90deg,var(--cyan),transparent); opacity:.7; }
+  .step-num { font-size:11px; color:var(--cyan); letter-spacing:.12em; font-weight:700; margin-bottom:7px; }
+  .step-card h4 { margin:0 0 5px; font-size:13.5px; font-weight:650; }
+  .step-card p { margin:0; color:var(--muted); font-size:11.5px; line-height:1.65; }
+  .footer { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:26px; padding-top:17px; border-top:1px solid var(--line); color:#6f849f; font-size:11.5px; }
+  .footer a { color:#9db4d0; text-decoration:none; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+  @media (max-width: 1040px) {
+    .hero { grid-template-columns:1fr; gap:22px; }
+    .workspace { grid-template-columns:1fr; }
+    .pipeline { grid-template-columns:1fr 1fr; }
+    h1 { font-size:36px; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding:16px 14px 36px; }
+    .topbar { align-items:flex-start; flex-direction:column; margin-bottom:28px; }
+    .brand small { display:none; }
+    h1 { font-size:30px; }
+    .form-grid { grid-template-columns:1fr; }
+    .demo-stats { grid-template-columns:1fr 1fr; }
+    .pipeline { grid-template-columns:1fr; }
+    .panel { padding:16px 14px; }
+    .hero-side { padding:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 17V7.5L12 4l8 3.5V17" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 17v-4.5M12 17V9.5M16 17v-4.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="6.7" r="1" fill="white"/></svg>
+      </span>
+      TrafficLens <small>MULTI-LANE TRAFFIC ANALYTICS</small>
+    </div>
+    <nav class="nav">
+      <span class="pill">YOLO11n · ByteTrack</span>
+      <a href="#workspace">分析工作台</a>
+      <a href="/results/demo/dashboard.html" target="_blank" rel="noopener">示例报告</a>
+      <a href="https://github.com/yyyqs1122/trafficlens" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><i></i> COMPUTER VISION · TRAFFIC INTELLIGENCE</div>
+      <h1>把一段道路视频，变成<br><em>可解释的交通洞察</em></h1>
+      <p class="lead">TrafficLens 在 Ultralytics YOLO11 与 ByteTrack 之上构建，将目标检测扩展为可配置的多车道过车计数、地面单应速度估计、拥堵指数评估与异常告警，一键输出标注视频、时序数据与离线分析报告。</p>
+      <div class="feature-chips">
+        <span>六车道双向计数</span>
+        <span>单应矩阵测速</span>
+        <span>拥堵指数时序</span>
+        <span>超速 / 逆行告警</span>
+        <span>离线 HTML 报告</span>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <div class="hs-top"><span>DEMO RUN · HIGHWAY A-01</span><span class="dot-live">示例已生成</span></div>
+      <div class="mini-stat-row">
+        <div class="mini-stat c1"><b id="heroCount">9</b><span>过线车辆 / 辆</span></div>
+        <div class="mini-stat c2"><b id="heroSpeed">65.6</b><span>平均车速 km/h</span></div>
+        <div class="mini-stat c3"><b id="heroPeak">34.0</b><span>峰值拥堵指数</span></div>
+      </div>
+      <p id="heroNote">4K 高速公路片段降采样至 1280×720 处理，21.5 秒内完成 7 辆来向 + 2 辆去向车辆统计，无需 GPU。</p>
+    </aside>
+  </section>
+
+  <main id="workspace">
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">开始一次交通视频分析</h2>
+            <p class="panel-sub">上传视频使用通用双区预设；示例视频使用已标定的六车道高速场景</p>
+          </div>
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" data-mode="upload" role="tab">上传视频</button>
+            <button class="mode-tab" data-mode="sample" role="tab">示例场景</button>
+          </div>
+        </div>
+
+        <div class="upload-panel" id="uploadPanel">
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm,.mp4,.mov,.avi,.mkv,.webm,.m4v" hidden>
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3 id="dropTitle">拖拽道路视频到这里，或点击选择文件</h3>
+            <p class="drop-hint" id="dropHint">支持 MP4 / MOV / AVI / MKV / WEBM，建议 5–30 秒、固定机位、小于 300 MB</p>
+            <div class="file-pill" id="filePill"></div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="confRange">检测置信度 <b id="confVal">0.35</b></label>
+              <input type="range" id="confRange" min="0.15" max="0.65" step="0.05" value="0.35">
+              <small>越高误检越少，过高会漏检远处小车</small>
+            </div>
+            <div class="field">
+              <label for="lineRange">计数线高度 <b id="lineVal">58%</b></label>
+              <input type="range" id="lineRange" min="30" max="80" step="1" value="58">
+              <small>横线在画面中的垂直位置</small>
+            </div>
+            <div class="field">
+              <label for="capInput">区域容量（辆）</label>
+              <input type="number" id="capInput" min="2" max="40" step="1" value="12">
+              <small>双区各容纳车辆数，用于拥堵指数</small>
+            </div>
+          </div>
+          <div class="actions-row">
+            <button class="btn primary" id="runUploadBtn">开始分析上传视频</button>
+            <button class="btn ghost" id="clearBtn">清空选择</button>
+            <span class="hint-line" style="margin:0;">CPU 推理，30 秒 720p 视频约需 1–2 分钟</span>
+          </div>
+        </div>
+
+        <div class="sample-panel" id="samplePanel">
+          <div class="sample-box">
+            <div class="sample-badge">4K</div>
+            <div>
+              <h4>Highway A-01 · 六车道双向高速（已标定场景）</h4>
+              <p>固定俯拍机位，左侧三车道来向、右侧三车道去向。配置内含 6 条车道多边形、2 条虚拟断面、4 点地面单应矩阵、分车道限速与容量。</p>
+            </div>
+          </div>
+          <div class="sample-facts">
+            <div>源视频：<b>3840×2160 · 25 fps · 21.5 s</b></div>
+            <div>推理输入：<b>1280×720 · imgsz 960 · CPU</b></div>
+            <div>计数断面：<b>LA（左侧来向） / RB（右侧去向）</b></div>
+            <div>速度标定：<b>10.8 m 路宽 × 90 m 纵向段</b></div>
+          </div>
+          <div class="actions-row">
+            <button class="btn primary" id="runSampleBtn">重新运行示例分析</button>
+            <span class="hint-line" style="margin:0;">完整渲染约 1–2 分钟，完成后自动打开报告</span>
+          </div>
+        </div>
+
+        <div class="progress-card" id="progressCard">
+          <div class="progress-top"><strong id="progressLabel">正在提交任务…</strong><span id="progressPct">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-meta"><span id="progressDetail">准备中</span><span id="progressJob">—</span></div>
+        </div>
+        <div class="error-box" id="errorBox"></div>
+        <div class="result-box" id="resultBox">
+          <h4>分析完成，报告已生成</h4>
+          <p id="resultSub">—</p>
+          <div class="result-stats" id="resultStats"></div>
+          <div class="actions-row" style="margin-top:0;">
+            <a class="btn primary sm" id="openReportBtn" href="#" target="_blank" rel="noopener">打开分析报告 ↗</a>
+            <a class="btn ghost sm" id="downloadEventsBtn" href="#" download>下载事件 CSV</a>
+            <a class="btn ghost sm" id="downloadSummaryBtn" href="#" download>下载 JSON</a>
+          </div>
+        </div>
+        <p class="hint-line">上传视频的通用预设默认按水平计数线统计「Down / Up」两个方向，并关闭测速（缺少相机标定）；如需车道级精度，请参考 <b>configs/highway_1280.yaml</b> 编写场景配置并用 CLI 运行。</p>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">示例分析报告</h2>
+            <p class="panel-sub">真实高速公路视频 · 开箱即看的运行结果</p>
+          </div>
+          <span class="tag live" id="demoTag">加载中</span>
+        </div>
+        <div class="demo-preview" id="demoPreview" title="打开示例报告">
+          <div class="preview-top"><span class="tag">YOLO11n</span><span class="tag">ByteTrack</span><span class="tag">HOMOGRAPHY</span></div>
+          <img id="demoPoster" alt="示例分析运行画面" src="/results/demo/poster.jpg" onerror="this.style.opacity='0'">
+          <div class="preview-bottom">
+            <div>
+              <h3>Highway A-01 六车道高速场景</h3>
+              <p>分车道计数 · 速度估计 · 拥堵指数 · 事件流水</p>
+            </div>
+            <span class="play-dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+        </div>
+        <div class="demo-stats">
+          <div class="demo-stat"><b id="demoCount">—</b><span>过线车辆</span></div>
+          <div class="demo-stat"><b id="demoSpeed">—</b><span>均速 km/h</span></div>
+          <div class="demo-stat"><b id="demoPeak">—</b><span>峰值拥堵</span></div>
+          <div class="demo-stat"><b id="demoAlerts">—</b><span>告警事件</span></div>
+        </div>
+        <div class="demo-actions">
+          <a class="btn primary" id="demoOpenBtn" href="/results/demo/dashboard.html" target="_blank" rel="noopener">打开示例报告 ↗</a>
+          <a class="btn ghost" id="demoVideoBtn" href="/results/demo/demo_annotated.mp4" target="_blank" rel="noopener">单独观看演示视频</a>
+        </div>
+        <div class="demo-status" id="demoStatus"><i></i><span>正在读取示例结果…</span></div>
+      </aside>
+    </section>
+
+    <section class="pipeline" aria-label="分析流水线">
+      <div class="step-card"><div class="step-num">STEP 01</div><h4>检测与多目标跟踪</h4><p>YOLO11n 识别 car / truck / bus / motorcycle，ByteTrack 为每辆车分配稳定跟踪 ID。</p></div>
+      <div class="step-card"><div class="step-num">STEP 02</div><h4>车道归属与过线判定</h4><p>以包围盒底边中点为接地点，射线法判断车道；跟踪轨迹与虚拟断面求交，按方向去重计数。</p></div>
+      <div class="step-card"><div class="step-num">STEP 03</div><h4>测速、拥堵与告警</h4><p>单应矩阵映射到米制地面，时间窗位移计算速度；融合密度与速度得到 0–100 拥堵指数，触发超速/逆行规则。</p></div>
+      <div class="step-card"><div class="step-num">STEP 04</div><h4>多形态结果导出</h4><p>输出 H.264 标注视频、events.csv、frames.csv、summary.json 与可离线打开的可视化报告。</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>TrafficLens v1.0 · 基于 Ultralytics YOLO11 与 ByteTrack 的功能扩展项目 · MIT License</span>
+    <span>示例素材：<a href="https://supervision.roboflow.com/latest/assets/" target="_blank" rel="noopener">Roboflow Supervision public assets</a>（vehicles.mp4）</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const $ = function (id) { return document.getElementById(id); };
+  let mode = 'upload';
+  let selectedFile = null;
+  let pollTimer = null;
+  const ALLOWED = ['.mp4', '.mov', '.avi', '.mkv', '.webm', '.m4v'];
+  const CLASS_ZH = { car: '小汽车', truck: '货车', bus: '客车', motorcycle: '摩托车' };
+
+  function setMode(next) {
+    mode = next;
+    document.querySelectorAll('.mode-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === next); });
+    $('uploadPanel').classList.toggle('hidden', next !== 'upload');
+    $('samplePanel').classList.toggle('active', next === 'sample');
+    hideError();
+  }
+  document.querySelectorAll('.mode-tab').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+
+  // Range inputs.
+  $('confRange').addEventListener('input', function (e) { $('confVal').textContent = Number(e.target.value).toFixed(2); });
+  $('lineRange').addEventListener('input', function (e) { $('lineVal').textContent = e.target.value + '%'; });
+
+  // File selection / drag and drop.
+  const dz = $('dropzone');
+  const fi = $('fileInput');
+  function acceptFile(file) {
+    if (!file) return;
+    const ext = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+    if (ALLOWED.indexOf(ext) === -1) { showError('不支持的视频格式，请选择 MP4 / MOV / AVI / MKV / WEBM 文件。'); return; }
+    if (file.size > 300 * 1024 * 1024) { showError('文件超过 300 MB 限制，请截取更短的片段。'); return; }
+    selectedFile = file;
+    dz.classList.add('has-file');
+    $('dropTitle').textContent = '已选择视频，点击可重新选择';
+    $('filePill').textContent = '✓ ' + file.name + '  ·  ' + (file.size / 1024 / 1024).toFixed(1) + ' MB';
+    hideError();
+  }
+  dz.addEventListener('click', function () { fi.click(); });
+  fi.addEventListener('change', function () { acceptFile(fi.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('drag'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('drag'); }); });
+  dz.addEventListener('drop', function (e) { if (e.dataTransfer.files && e.dataTransfer.files[0]) acceptFile(e.dataTransfer.files[0]); });
+  $('clearBtn').addEventListener('click', function () {
+    selectedFile = null; fi.value = ''; dz.classList.remove('has-file');
+    $('dropTitle').textContent = '拖拽道路视频到这里，或点击选择文件'; $('filePill').textContent = ''; hideError();
+  });
+
+  function showError(msg) { const b = $('errorBox'); b.textContent = msg; b.classList.add('show'); }
+  function hideError() { $('errorBox').classList.remove('show'); }
+  function setProgress(label, pct, detail, jobId) {
+    $('progressCard').classList.add('show');
+    $('progressLabel').textContent = label;
+    $('progressPct').textContent = Math.round(pct * 100) + '%';
+    $('progressFill').style.width = Math.max(2, Math.min(100, pct * 100)) + '%';
+    $('progressDetail').textContent = detail || '';
+    $('progressJob').textContent = jobId ? ('任务 ' + jobId) : '';
+  }
+
+  async function startJob(formData, autoOpen) {
+    hideError();
+    $('resultBox').classList.remove('show');
+    $('progressCard').classList.add('show');
+    setProgress('正在上传视频并创建任务…', 0.02, '请稍候', '');
+    $('runUploadBtn').disabled = true; $('runSampleBtn').disabled = true;
+    try {
+      const resp = await fetch('/api/analyze', { method: 'POST', body: formData });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || ('提交失败（HTTP ' + resp.status + '）'));
+      pollJob(data.job_id, autoOpen);
+    } catch (err) {
+      $('runUploadBtn').disabled = false; $('runSampleBtn').disabled = false;
+      $('progressCard').classList.remove('show');
+      showError(err.message || String(err));
+    }
+  }
+
+  function pollJob(jobId, autoOpen) {
+    if (pollTimer) clearInterval(pollTimer);
+    const poll = async function () {
+      try {
+        const resp = await fetch('/api/jobs/' + encodeURIComponent(jobId));
+        const job = await resp.json();
+        if (!resp.ok) throw new Error(job.error || '查询任务失败');
+        const detail = job.total ? ('已处理 ' + job.processed + ' / ' + job.total + ' 帧') : '模型与视频初始化中';
+        setProgress(job.stage_label || '分析中…', job.progress || 0.03, detail, job.id);
+        if (job.status === 'completed') {
+          clearInterval(pollTimer); pollTimer = null;
+          $('runUploadBtn').disabled = false; $('runSampleBtn').disabled = false;
+          showResult(job);
+          if (autoOpen && job.result) window.open(job.result.dashboard_url, '_blank', 'noopener');
+        } else if (job.status === 'failed') {
+          clearInterval(pollTimer); pollTimer = null;
+          $('runUploadBtn').disabled = false; $('runSampleBtn').disabled = false;
+          $('progressCard').classList.remove('show');
+          showError('分析失败：' + (job.error || '未知错误'));
+        }
+      } catch (err) {
+        clearInterval(pollTimer); pollTimer = null;
+        $('runUploadBtn').disabled = false; $('runSampleBtn').disabled = false;
+        $('progressCard').classList.remove('show');
+        showError('任务状态查询失败：' + (err.message || String(err)));
+      }
+    };
+    poll();
+    pollTimer = setInterval(poll, 1100);
+  }
+
+  function showResult(job) {
+    const r = job.result;
+    const box = $('resultBox'); box.classList.add('show');
+    $('resultSub').textContent = (r.scenario || '分析任务') + ' · 结果文件已写入服务器输出目录，可在线查看或下载。';
+    const classes = Object.keys(r.by_class || {}).map(function (k) { return (CLASS_ZH[k] || k) + ' ' + r.by_class[k]; }).join(' · ') || '—';
+    const alerts = r.alerts || {};
+    const parts = [
+      ['过线车辆', r.crossed_vehicles + ' 辆'],
+      ['车型构成', classes],
+      ['平均车速', (r.avg_speed_kmh == null ? '—' : Number(r.avg_speed_kmh).toFixed(1)) + ' km/h'],
+      ['峰值拥堵', String(r.peak_congestion == null ? '—' : r.peak_congestion)],
+      ['告警', '超速 ' + (alerts.speeding || 0) + ' / 逆行 ' + (alerts.wrong_way || 0)]
+    ];
+    $('resultStats').innerHTML = parts.map(function (p) { return '<span><b>' + escapeHtml(String(p[1])) + '</b>' + escapeHtml(p[0]) + '</span>'; }).join('');
+    $('openReportBtn').href = r.dashboard_url;
+    $('downloadEventsBtn').href = r.events_url;
+    $('downloadSummaryBtn').href = r.summary_url;
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  $('runUploadBtn').addEventListener('click', function () {
+    if (!selectedFile) { showError('请先选择或拖入一个道路视频文件。'); return; }
+    const fd = new FormData();
+    fd.append('mode', 'upload');
+    fd.append('video', selectedFile);
+    fd.append('conf', $('confRange').value);
+    fd.append('line_y_ratio', (Number($('lineRange').value) / 100).toString());
+    fd.append('capacity', $('capInput').value || '12');
+    startJob(fd, false);
+  });
+  $('runSampleBtn').addEventListener('click', function () {
+    const fd = new FormData();
+    fd.append('mode', 'sample');
+    startJob(fd, true);
+  });
+
+  // Load existing demo result.
+  async function loadDemo() {
+    const statusEl = $('demoStatus');
+    try {
+      const resp = await fetch('/api/demo');
+      const data = await resp.json();
+      if (!data.ready) {
+        statusEl.querySelector('span').textContent = '示例报告尚未生成，请先运行示例分析';
+        $('demoTag').textContent = '未生成'; $('demoTag').classList.remove('live');
+        return;
+      }
+      const r = data.result;
+      $('demoCount').textContent = r.crossed_vehicles;
+      $('demoSpeed').textContent = r.avg_speed_kmh == null ? '—' : Number(r.avg_speed_kmh).toFixed(1);
+      $('demoPeak').textContent = r.peak_congestion == null ? '—' : Number(r.peak_congestion).toFixed(1);
+      const alerts = r.alerts || {};
+      $('demoAlerts').textContent = (alerts.speeding || 0) + (alerts.wrong_way || 0);
+      $('heroCount').textContent = r.crossed_vehicles;
+      $('heroSpeed').textContent = r.avg_speed_kmh == null ? '—' : Number(r.avg_speed_kmh).toFixed(1);
+      $('heroPeak').textContent = r.peak_congestion == null ? '—' : Number(r.peak_congestion).toFixed(1);
+      $('demoPoster').src = data.poster_url + '?t=' + Date.now();
+      $('demoPoster').style.opacity = '1';
+      $('demoOpenBtn').href = r.dashboard_url;
+      $('demoVideoBtn').href = r.video_url;
+      $('demoTag').textContent = '示例已就绪'; $('demoTag').classList.add('live');
+      statusEl.classList.add('ready');
+      statusEl.querySelector('span').textContent = '离线报告已生成 · 点击上方海报或按钮查看完整视频与分析';
+      $('demoPreview').addEventListener('click', function () { window.open(r.dashboard_url, '_blank', 'noopener'); });
+    } catch (err) {
+      statusEl.querySelector('span').textContent = '读取示例结果失败：' + (err.message || String(err));
+    }
+  }
+  loadDemo();
+})();
+</script>
+</body>
+</html>

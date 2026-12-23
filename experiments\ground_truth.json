@@ -1,0 +1,28 @@
+{
+  "video": "vehicles.mp4",
+  "duration_sec": 21.52,
+  "source": "Roboflow Supervision public sample video (highway, 3840x2160, 25 fps, 538 frames)",
+  "method": "逐帧抽帧人工复核：outputs/review/review_*.jpg 与 outputs/demo/review_sheet.jpg；以车辆接地点越过虚拟断面为准",
+  "totals": {
+    "crossed_vehicles": 9,
+    "by_class": {"car": 7, "truck": 2},
+    "by_direction": {"Toward": 7, "Away": 2},
+    "by_line": {"LA": 7, "RB": 2}
+  },
+  "events": [
+    {"id": 1, "line": "LA", "direction": "Toward", "class_name": "truck", "manual_time_range_sec": [1.1, 1.6], "note": "开局左向白色货车"},
+    {"id": 2, "line": "LA", "direction": "Toward", "class_name": "car", "manual_time_range_sec": [1.2, 1.7], "note": "开局左向深色小汽车"},
+    {"id": 3, "line": "LA", "direction": "Toward", "class_name": "car", "manual_time_range_sec": [1.4, 2.0], "note": "开局左向白色小汽车"},
+    {"id": 4, "line": "RB", "direction": "Away", "class_name": "car", "manual_time_range_sec": [2.0, 2.6], "note": "右向深色小汽车；t=0 已在 RB 线上方的灰色 SUV 不计入"},
+    {"id": 5, "line": "LA", "direction": "Toward", "class_name": "car", "manual_time_range_sec": [9.0, 9.6], "note": "左向中车道深色小汽车"},
+    {"id": 6, "line": "LA", "direction": "Toward", "class_name": "car", "manual_time_range_sec": [14.4, 15.2], "note": "左向深色小汽车"},
+    {"id": 7, "line": "RB", "direction": "Away", "class_name": "car", "manual_time_range_sec": [15.8, 16.3], "note": "右向白色小汽车"},
+    {"id": 8, "line": "LA", "direction": "Toward", "class_name": "truck", "manual_time_range_sec": [17.7, 18.4], "note": "白色 Volvo 厢式货车，车身骑 L1/L2 边线，人工按主体记为 L1"},
+    {"id": 9, "line": "LA", "direction": "Toward", "class_name": "car", "manual_time_range_sec": [20.2, 20.8], "note": "左向末段深色小汽车，紧随货车之后"}
+  ],
+  "notes": [
+    "人工计数为独立抽帧目测结果，不是逐帧像素级标注，过线时刻存在约 ±0.3 s 的目测误差。",
+    "本片段无雷达/线圈等独立测速真值，车速绝对值仅通过合成轨迹实验校验算法实现，不能用于评价真实测速精度。",
+    "18.0 s 白色货车接地点落在 L2 区域，系统记为 L2；人工按车身主体记为 L1，属于车道边界归属差异，不影响总数与方向。"
+  ]
+}

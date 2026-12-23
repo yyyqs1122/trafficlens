@@ -1,0 +1,1388 @@
+{
+  "scenario": "Highway A-01 · 六车道双向高速场景",
+  "generated_at": "2026-12-23T03:23:24Z",
+  "video": {
+    "filename": "vehicles.mp4",
+    "width": 1280,
+    "height": 720,
+    "source_width": 3840,
+    "source_height": 2160,
+    "fps": 25.0,
+    "output_fps": 25.0,
+    "total_frames": 538,
+    "processed_frames": 538,
+    "frame_stride": 1,
+    "duration_sec": 21.52,
+    "processed_duration_sec": 21.52
+  },
+  "model": {
+    "weights": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-23\\new-chat\\assets\\yolo11n.pt",
+    "confidence": 0.35,
+    "iou": 0.5,
+    "imgsz": 960,
+    "tracker": "bytetrack.yaml",
+    "device": "cpu",
+    "classes": [
+      2,
+      3,
+      5,
+      7
+    ]
+  },
+  "runtime": {
+    "elapsed_sec": 53.665,
+    "processing_fps": 10.025,
+    "inference_fps": 20.469,
+    "avg_frame_ms": 79.11,
+    "avg_inference_ms": 48.85,
+    "avg_annotate_ms": 11.34,
+    "speed_calibration": "homography",
+    "video_rendered": true
+  },
+  "totals": {
+    "crossed_vehicles": 9,
+    "unique_tracked_crossed": 9,
+    "flow_rate_vph": 1505.6,
+    "by_class": {
+      "car": 7,
+      "truck": 2
+    },
+    "by_direction": {
+      "Toward": 7,
+      "Away": 2
+    },
+    "by_line": {
+      "LA": {
+        "total": 7,
+        "positive_direction": "Toward",
+        "negative_direction": "Away",
+        "Toward": 7,
+        "Away": 0
+      },
+      "RB": {
+        "total": 2,
+        "positive_direction": "Toward",
+        "negative_direction": "Away",
+        "Toward": 0,
+        "Away": 2
+      }
+    },
+    "in_zone_avg": 3.35,
+    "in_zone_peak": 7,
+    "alerts": {
+      "wrong_way": 0,
+      "speeding": 1
+    }
+  },
+  "zones": [
+    {
+      "id": "L1",
+      "name": "左侧来向 · 外侧车道",
+      "capacity": 2,
+      "allowed_directions": [
+        "Toward"
+      ],
+      "speed_limit_kmh": 85.0,
+      "total": 2,
+      "by_class": {
+        "truck": 1,
+        "car": 1
+      },
+      "by_direction": {
+        "Toward": 2
+      },
+      "avg_speed_kmh": 56.7,
+      "active_max": 1,
+      "flow_vph": 334.6
+    },
+    {
+      "id": "L2",
+      "name": "左侧来向 · 中间车道",
+      "capacity": 2,
+      "allowed_directions": [
+        "Toward"
+      ],
+      "speed_limit_kmh": 95.0,
+      "total": 3,
+      "by_class": {
+        "car": 2,
+        "truck": 1
+      },
+      "by_direction": {
+        "Toward": 3
+      },
+      "avg_speed_kmh": 55.0,
+      "active_max": 3,
+      "flow_vph": 501.9
+    },
+    {
+      "id": "L3",
+      "name": "左侧来向 · 内侧车道",
+      "capacity": 2,
+      "allowed_directions": [
+        "Toward"
+      ],
+      "speed_limit_kmh": 100.0,
+      "total": 2,
+      "by_class": {
+        "car": 2
+      },
+      "by_direction": {
+        "Toward": 2
+      },
+      "avg_speed_kmh": 68.8,
+      "active_max": 3,
+      "flow_vph": 334.6
+    },
+    {
+      "id": "R1",
+      "name": "右侧去向 · 内侧车道",
+      "capacity": 2,
+      "allowed_directions": [
+        "Away"
+      ],
+      "speed_limit_kmh": 100.0,
+      "total": 0,
+      "by_class": {},
+      "by_direction": {},
+      "avg_speed_kmh": null,
+      "active_max": 0,
+      "flow_vph": 0.0
+    },
+    {
+      "id": "R2",
+      "name": "右侧去向 · 中间车道",
+      "capacity": 2,
+      "allowed_directions": [
+        "Away"
+      ],
+      "speed_limit_kmh": 95.0,
+      "total": 0,
+      "by_class": {},
+      "by_direction": {},
+      "avg_speed_kmh": null,
+      "active_max": 0,
+      "flow_vph": 0.0
+    },
+    {
+      "id": "R3",
+      "name": "右侧去向 · 外侧车道",
+      "capacity": 2,
+      "allowed_directions": [
+        "Away"
+      ],
+      "speed_limit_kmh": 85.0,
+      "total": 2,
+      "by_class": {
+        "car": 2
+      },
+      "by_direction": {
+        "Away": 2
+      },
+      "avg_speed_kmh": 70.9,
+      "active_max": 2,
+      "flow_vph": 334.6
+    }
+  ],
+  "speed": {
+    "enabled": true,
+    "calibration": "homography",
+    "avg_kmh": 61.8,
+    "max_kmh": 83.4,
+    "p95_kmh": 78.7,
+    "samples": 531,
+    "crossing_samples": 9,
+    "crossing_avg_kmh": 83.1
+  },
+  "congestion": {
+    "free_flow_kmh": 80.0,
+    "thresholds": [
+      0.3,
+      0.6
+    ],
+    "weights": [
+      0.55,
+      0.45
+    ],
+    "avg_index": 25.7,
+    "peak_index": 43.1,
+    "peak_time_sec": 6.12,
+    "peak_level": "Slow",
+    "level_duration_sec": {
+      "Free": 14.84,
+      "Slow": 6.68,
+      "Congested": 0.0
+    },
+    "level_labels_zh": {
+      "Free": "畅通",
+      "Slow": "缓行",
+      "Congested": "拥堵"
+    }
+  },
+  "timeline": [
+    {
+      "t": 0.0,
+      "active": 4,
+      "speed": null,
+      "index": 33.3,
+      "level": "Slow",
+      "counted": 0
+    },
+    {
+      "t": 0.24,
+      "active": 4,
+      "speed": null,
+      "index": 33.3,
+      "level": "Slow",
+      "counted": 0
+    },
+    {
+      "t": 0.48,
+      "active": 4,
+      "speed": 76.8,
+      "index": 20.2,
+      "level": "Free",
+      "counted": 0
+    },
+    {
+      "t": 0.72,
+      "active": 4,
+      "speed": 82.4,
+      "index": 18.3,
+      "level": "Free",
+      "counted": 0
+    },
+    {
+      "t": 0.96,
+      "active": 5,
+      "speed": 74.3,
+      "index": 26.1,
+      "level": "Free",
+      "counted": 0
+    },
+    {
+      "t": 1.2,
+      "active": 4,
+      "speed": 82.9,
+      "index": 18.3,
+      "level": "Free",
+      "counted": 0
+    },
+    {
+      "t": 1.44,
+      "active": 6,
+      "speed": 83.4,
+      "index": 27.5,
+      "level": "Free",
+      "counted": 1
+    },
+    {
+      "t": 1.68,
+      "active": 6,
+      "speed": 73.5,
+      "index": 31.2,
+      "level": "Slow",
+      "counted": 3
+    },
+    {
+      "t": 1.92,
+      "active": 6,
+      "speed": 79.8,
+      "index": 27.6,
+      "level": "Free",
+      "counted": 3
+    },
+    {
+      "t": 2.16,
+      "active": 6,
+      "speed": 75.3,
+      "index": 30.1,
+      "level": "Slow",
+      "counted": 3
+    },
+    {
+      "t": 2.4,
+      "active": 5,
+      "speed": 75.2,
+      "index": 25.6,
+      "level": "Free",
+      "counted": 4
+    },
+    {
+      "t": 2.64,
+      "active": 4,
+      "speed": 64.8,
+      "index": 26.9,
+      "level": "Free",
+      "counted": 4
+    },
+    {
+      "t": 2.88,
+      "active": 4,
+      "speed": 61.9,
+      "index": 28.5,
+      "level": "Free",
+      "counted": 4
+    },
+    {
+      "t": 3.12,
+      "active": 4,
+      "speed": 55.3,
+      "index": 32.3,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 3.36,
+      "active": 3,
+      "speed": 67.5,
+      "index": 20.8,
+      "level": "Free",
+      "counted": 4
+    },
+    {
+      "t": 3.64,
+      "active": 4,
+      "speed": 56.2,
+      "index": 31.7,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 3.88,
+      "active": 4,
+      "speed": 58.1,
+      "index": 30.7,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 4.12,
+      "active": 5,
+      "speed": 50.9,
+      "index": 39.3,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 4.36,
+      "active": 5,
+      "speed": 51.6,
+      "index": 38.9,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 4.6,
+      "active": 4,
+      "speed": 55.4,
+      "index": 32.2,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 4.84,
+      "active": 5,
+      "speed": 54.7,
+      "index": 37.1,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 5.08,
+      "active": 5,
+      "speed": 54.1,
+      "index": 37.5,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 5.32,
+      "active": 5,
+      "speed": 55.2,
+      "index": 36.9,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 5.56,
+      "active": 5,
+      "speed": 51.2,
+      "index": 39.1,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 5.8,
+      "active": 5,
+      "speed": 49.8,
+      "index": 39.9,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 6.04,
+      "active": 5,
+      "speed": 52.1,
+      "index": 38.6,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 6.28,
+      "active": 6,
+      "speed": 52.5,
+      "index": 42.9,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 6.52,
+      "active": 5,
+      "speed": 50.4,
+      "index": 39.5,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 6.76,
+      "active": 5,
+      "speed": 51.7,
+      "index": 38.8,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 7.0,
+      "active": 5,
+      "speed": 52.5,
+      "index": 38.4,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 7.24,
+      "active": 5,
+      "speed": 54.2,
+      "index": 37.4,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 7.48,
+      "active": 5,
+      "speed": 54.9,
+      "index": 37.0,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 7.72,
+      "active": 5,
+      "speed": 50.8,
+      "index": 39.4,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 7.96,
+      "active": 4,
+      "speed": 51.7,
+      "index": 34.2,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 8.2,
+      "active": 4,
+      "speed": 54.6,
+      "index": 32.6,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 8.44,
+      "active": 4,
+      "speed": 55.9,
+      "index": 31.9,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 8.68,
+      "active": 4,
+      "speed": 53.4,
+      "index": 33.3,
+      "level": "Slow",
+      "counted": 4
+    },
+    {
+      "t": 8.92,
+      "active": 3,
+      "speed": 59.7,
+      "index": 25.2,
+      "level": "Free",
+      "counted": 4
+    },
+    {
+      "t": 9.16,
+      "active": 3,
+      "speed": 59.4,
+      "index": 25.3,
+      "level": "Free",
+      "counted": 4
+    },
+    {
+      "t": 9.4,
+      "active": 3,
+      "speed": 62.7,
+      "index": 23.5,
+      "level": "Free",
+      "counted": 4
+    },
+    {
+      "t": 9.64,
+      "active": 3,
+      "speed": 60.5,
+      "index": 24.7,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 9.88,
+      "active": 3,
+      "speed": 64.1,
+      "index": 22.7,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 10.12,
+      "active": 2,
+      "speed": 71.8,
+      "index": 13.8,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 10.36,
+      "active": 1,
+      "speed": 55.1,
+      "index": 18.6,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 10.6,
+      "active": 1,
+      "speed": 59.8,
+      "index": 15.9,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 10.88,
+      "active": 2,
+      "speed": 54.5,
+      "index": 23.5,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 11.12,
+      "active": 2,
+      "speed": 28.5,
+      "index": 38.1,
+      "level": "Slow",
+      "counted": 5
+    },
+    {
+      "t": 11.36,
+      "active": 2,
+      "speed": 38.6,
+      "index": 32.4,
+      "level": "Slow",
+      "counted": 5
+    },
+    {
+      "t": 11.6,
+      "active": 2,
+      "speed": 48.8,
+      "index": 26.7,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 11.84,
+      "active": 2,
+      "speed": 56.2,
+      "index": 22.5,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 12.08,
+      "active": 2,
+      "speed": 57.3,
+      "index": 21.9,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 12.32,
+      "active": 2,
+      "speed": 52.7,
+      "index": 24.5,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 12.56,
+      "active": 2,
+      "speed": 52.7,
+      "index": 24.5,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 12.8,
+      "active": 2,
+      "speed": 55.1,
+      "index": 23.2,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 13.04,
+      "active": 2,
+      "speed": 57.1,
+      "index": 22.0,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 13.28,
+      "active": 2,
+      "speed": 59.7,
+      "index": 20.6,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 13.52,
+      "active": 2,
+      "speed": 55.6,
+      "index": 22.9,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 13.76,
+      "active": 2,
+      "speed": 57.0,
+      "index": 22.1,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 14.0,
+      "active": 2,
+      "speed": 58.7,
+      "index": 21.1,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 14.24,
+      "active": 2,
+      "speed": 62.1,
+      "index": 19.2,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 14.48,
+      "active": 2,
+      "speed": 61.9,
+      "index": 19.3,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 14.72,
+      "active": 2,
+      "speed": 62.6,
+      "index": 19.0,
+      "level": "Free",
+      "counted": 5
+    },
+    {
+      "t": 14.96,
+      "active": 2,
+      "speed": 64.6,
+      "index": 17.8,
+      "level": "Free",
+      "counted": 6
+    },
+    {
+      "t": 15.2,
+      "active": 3,
+      "speed": 67.1,
+      "index": 21.0,
+      "level": "Free",
+      "counted": 6
+    },
+    {
+      "t": 15.44,
+      "active": 4,
+      "speed": 68.4,
+      "index": 24.8,
+      "level": "Free",
+      "counted": 6
+    },
+    {
+      "t": 15.68,
+      "active": 4,
+      "speed": 73.9,
+      "index": 21.8,
+      "level": "Free",
+      "counted": 6
+    },
+    {
+      "t": 15.92,
+      "active": 4,
+      "speed": 66.5,
+      "index": 25.9,
+      "level": "Free",
+      "counted": 6
+    },
+    {
+      "t": 16.16,
+      "active": 3,
+      "speed": 69.8,
+      "index": 19.5,
+      "level": "Free",
+      "counted": 7
+    },
+    {
+      "t": 16.4,
+      "active": 3,
+      "speed": 69.7,
+      "index": 19.5,
+      "level": "Free",
+      "counted": 7
+    },
+    {
+      "t": 16.64,
+      "active": 3,
+      "speed": 70.4,
+      "index": 19.2,
+      "level": "Free",
+      "counted": 7
+    },
+    {
+      "t": 16.88,
+      "active": 3,
+      "speed": 69.6,
+      "index": 19.6,
+      "level": "Free",
+      "counted": 7
+    },
+    {
+      "t": 17.12,
+      "active": 3,
+      "speed": 68.6,
+      "index": 20.2,
+      "level": "Free",
+      "counted": 7
+    },
+    {
+      "t": 17.36,
+      "active": 3,
+      "speed": 67.8,
+      "index": 20.6,
+      "level": "Free",
+      "counted": 7
+    },
+    {
+      "t": 17.6,
+      "active": 3,
+      "speed": 68.0,
+      "index": 20.5,
+      "level": "Free",
+      "counted": 7
+    },
+    {
+      "t": 17.84,
+      "active": 3,
+      "speed": 68.3,
+      "index": 20.3,
+      "level": "Free",
+      "counted": 7
+    },
+    {
+      "t": 18.12,
+      "active": 3,
+      "speed": 67.8,
+      "index": 20.6,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 18.36,
+      "active": 3,
+      "speed": 68.3,
+      "index": 20.3,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 18.6,
+      "active": 3,
+      "speed": 67.0,
+      "index": 21.1,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 18.84,
+      "active": 3,
+      "speed": 68.0,
+      "index": 20.5,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 19.08,
+      "active": 3,
+      "speed": 65.0,
+      "index": 22.2,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 19.32,
+      "active": 3,
+      "speed": 59.0,
+      "index": 25.6,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 19.56,
+      "active": 3,
+      "speed": 53.1,
+      "index": 28.9,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 19.8,
+      "active": 3,
+      "speed": 48.4,
+      "index": 31.5,
+      "level": "Slow",
+      "counted": 8
+    },
+    {
+      "t": 20.04,
+      "active": 2,
+      "speed": 68.4,
+      "index": 15.7,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 20.28,
+      "active": 2,
+      "speed": 67.9,
+      "index": 16.0,
+      "level": "Free",
+      "counted": 8
+    },
+    {
+      "t": 20.52,
+      "active": 2,
+      "speed": 68.3,
+      "index": 15.8,
+      "level": "Free",
+      "counted": 9
+    },
+    {
+      "t": 20.76,
+      "active": 2,
+      "speed": 68.6,
+      "index": 15.6,
+      "level": "Free",
+      "counted": 9
+    },
+    {
+      "t": 21.0,
+      "active": 2,
+      "speed": 69.8,
+      "index": 14.9,
+      "level": "Free",
+      "counted": 9
+    },
+    {
+      "t": 21.24,
+      "active": 2,
+      "speed": 68.1,
+      "index": 15.8,
+      "level": "Free",
+      "counted": 9
+    },
+    {
+      "t": 21.48,
+      "active": 2,
+      "speed": 63.7,
+      "index": 18.3,
+      "level": "Free",
+      "counted": 9
+    }
+  ],
+  "events": [
+    {
+      "event_id": 1,
+      "type": "crossing",
+      "track_id": 3,
+      "class_name": "car",
+      "speed_kmh": 94.1,
+      "frame": 33,
+      "time_sec": 1.32,
+      "line_id": "LA",
+      "zone_id": "L3",
+      "direction": "Toward",
+      "x": 488.2,
+      "y": 560.0,
+      "detail": "u=0.74"
+    },
+    {
+      "event_id": 2,
+      "type": "crossing",
+      "track_id": 2,
+      "class_name": "truck",
+      "speed_kmh": 61.8,
+      "frame": 38,
+      "time_sec": 1.52,
+      "line_id": "LA",
+      "zone_id": "L1",
+      "direction": "Toward",
+      "x": 289.4,
+      "y": 560.0,
+      "detail": "u=0.29"
+    },
+    {
+      "event_id": 3,
+      "type": "crossing",
+      "track_id": 6,
+      "class_name": "car",
+      "speed_kmh": 92.3,
+      "frame": 42,
+      "time_sec": 1.68,
+      "line_id": "LA",
+      "zone_id": "L3",
+      "direction": "Toward",
+      "x": 500.1,
+      "y": 560.0,
+      "detail": "u=0.77"
+    },
+    {
+      "event_id": 4,
+      "type": "crossing",
+      "track_id": 13,
+      "class_name": "car",
+      "speed_kmh": 92.8,
+      "frame": 58,
+      "time_sec": 2.32,
+      "line_id": "RB",
+      "zone_id": "R3",
+      "direction": "Away",
+      "x": 1046.7,
+      "y": 520.0,
+      "detail": "u=0.76"
+    },
+    {
+      "event_id": 5,
+      "type": "crossing",
+      "track_id": 10,
+      "class_name": "car",
+      "speed_kmh": 85.2,
+      "frame": 236,
+      "time_sec": 9.44,
+      "line_id": "LA",
+      "zone_id": "L2",
+      "direction": "Toward",
+      "x": 342.3,
+      "y": 560.0,
+      "detail": "u=0.41"
+    },
+    {
+      "event_id": 6,
+      "type": "crossing",
+      "track_id": 15,
+      "class_name": "car",
+      "speed_kmh": 80.6,
+      "frame": 374,
+      "time_sec": 14.96,
+      "line_id": "LA",
+      "zone_id": "L1",
+      "direction": "Toward",
+      "x": 295.0,
+      "y": 560.0,
+      "detail": "u=0.31"
+    },
+    {
+      "event_id": 7,
+      "type": "speeding",
+      "track_id": 33,
+      "class_name": "car",
+      "speed_kmh": 109.4,
+      "frame": 395,
+      "time_sec": 15.8,
+      "line_id": null,
+      "zone_id": "R3",
+      "direction": null,
+      "x": 1151.0,
+      "y": 569.1,
+      "detail": "109.4 > 85+10 km/h"
+    },
+    {
+      "event_id": 8,
+      "type": "crossing",
+      "track_id": 33,
+      "class_name": "car",
+      "speed_kmh": 109.1,
+      "frame": 402,
+      "time_sec": 16.08,
+      "line_id": "RB",
+      "zone_id": "R3",
+      "direction": "Away",
+      "x": 1077.4,
+      "y": 520.0,
+      "detail": "u=0.83"
+    },
+    {
+      "event_id": 9,
+      "type": "crossing",
+      "track_id": 25,
+      "class_name": "truck",
+      "speed_kmh": 61.4,
+      "frame": 450,
+      "time_sec": 18.0,
+      "line_id": "LA",
+      "zone_id": "L2",
+      "direction": "Toward",
+      "x": 302.8,
+      "y": 560.0,
+      "detail": "u=0.32"
+    },
+    {
+      "event_id": 10,
+      "type": "crossing",
+      "track_id": 32,
+      "class_name": "car",
+      "speed_kmh": 70.3,
+      "frame": 513,
+      "time_sec": 20.52,
+      "line_id": "LA",
+      "zone_id": "L2",
+      "direction": "Toward",
+      "x": 389.2,
+      "y": 560.0,
+      "detail": "u=0.52"
+    }
+  ],
+  "config": {
+    "name": "Highway A-01 · 六车道双向高速场景",
+    "coordinate_space": [
+      1280,
+      720
+    ],
+    "process_width": 1280,
+    "frame_stride": 1,
+    "model": {
+      "weights": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-23\\new-chat\\assets\\yolo11n.pt",
+      "confidence": 0.35,
+      "iou": 0.5,
+      "imgsz": 960,
+      "classes": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "tracker": "bytetrack.yaml",
+      "device": "cpu"
+    },
+    "zones": [
+      {
+        "id": "L1",
+        "name": "左侧来向 · 外侧车道",
+        "polygon": [
+          [
+            460.0,
+            235.0
+          ],
+          [
+            495.0,
+            235.0
+          ],
+          [
+            200.0,
+            720.0
+          ],
+          [
+            0.0,
+            720.0
+          ]
+        ],
+        "capacity": 2,
+        "allowed_directions": [
+          "Toward"
+        ],
+        "speed_limit_kmh": 85.0
+      },
+      {
+        "id": "L2",
+        "name": "左侧来向 · 中间车道",
+        "polygon": [
+          [
+            495.0,
+            235.0
+          ],
+          [
+            528.0,
+            235.0
+          ],
+          [
+            430.0,
+            720.0
+          ],
+          [
+            200.0,
+            720.0
+          ]
+        ],
+        "capacity": 2,
+        "allowed_directions": [
+          "Toward"
+        ],
+        "speed_limit_kmh": 95.0
+      },
+      {
+        "id": "L3",
+        "name": "左侧来向 · 内侧车道",
+        "polygon": [
+          [
+            528.0,
+            235.0
+          ],
+          [
+            576.0,
+            233.0
+          ],
+          [
+            592.0,
+            720.0
+          ],
+          [
+            430.0,
+            720.0
+          ]
+        ],
+        "capacity": 2,
+        "allowed_directions": [
+          "Toward"
+        ],
+        "speed_limit_kmh": 100.0
+      },
+      {
+        "id": "R1",
+        "name": "右侧去向 · 内侧车道",
+        "polygon": [
+          [
+            606.0,
+            235.0
+          ],
+          [
+            621.0,
+            235.0
+          ],
+          [
+            1023.0,
+            720.0
+          ],
+          [
+            748.0,
+            720.0
+          ]
+        ],
+        "capacity": 2,
+        "allowed_directions": [
+          "Away"
+        ],
+        "speed_limit_kmh": 100.0
+      },
+      {
+        "id": "R2",
+        "name": "右侧去向 · 中间车道",
+        "polygon": [
+          [
+            621.0,
+            235.0
+          ],
+          [
+            633.0,
+            235.0
+          ],
+          [
+            1267.0,
+            720.0
+          ],
+          [
+            1023.0,
+            720.0
+          ]
+        ],
+        "capacity": 2,
+        "allowed_directions": [
+          "Away"
+        ],
+        "speed_limit_kmh": 95.0
+      },
+      {
+        "id": "R3",
+        "name": "右侧去向 · 外侧车道",
+        "polygon": [
+          [
+            633.0,
+            235.0
+          ],
+          [
+            648.0,
+            235.0
+          ],
+          [
+            1280.0,
+            612.0
+          ],
+          [
+            1280.0,
+            720.0
+          ],
+          [
+            1267.0,
+            720.0
+          ]
+        ],
+        "capacity": 2,
+        "allowed_directions": [
+          "Away"
+        ],
+        "speed_limit_kmh": 85.0
+      }
+    ],
+    "lines": [
+      {
+        "id": "LA",
+        "name": "LA",
+        "p1": [
+          160.0,
+          560.0
+        ],
+        "p2": [
+          602.0,
+          560.0
+        ],
+        "positive_direction": "Toward",
+        "negative_direction": "Away"
+      },
+      {
+        "id": "RB",
+        "name": "RB",
+        "p1": [
+          689.0,
+          520.0
+        ],
+        "p2": [
+          1158.0,
+          520.0
+        ],
+        "positive_direction": "Toward",
+        "negative_direction": "Away"
+      }
+    ],
+    "speed": {
+      "enabled": true,
+      "window_seconds": 0.8,
+      "min_interval_seconds": 0.25,
+      "smoothing": 0.45,
+      "max_kmh": 160.0,
+      "meters_per_pixel": null,
+      "homography": {
+        "image_points": [
+          [
+            398.0,
+            300.0
+          ],
+          [
+            583.0,
+            300.0
+          ],
+          [
+            596.0,
+            560.0
+          ],
+          [
+            154.0,
+            560.0
+          ]
+        ],
+        "world_points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            10.8,
+            0.0
+          ],
+          [
+            10.8,
+            90.0
+          ],
+          [
+            0.0,
+            90.0
+          ]
+        ]
+      }
+    },
+    "analytics": {
+      "free_flow_kmh": 80.0,
+      "congestion_thresholds": [
+        0.3,
+        0.6
+      ],
+      "congestion_weights": [
+        0.55,
+        0.45
+      ],
+      "speeding_tolerance_kmh": 10.0,
+      "speeding_min_streak": 4,
+      "speeding_min_y_ratio": 0.5,
+      "track_ttl_seconds": 6.0,
+      "max_crossing_gap_seconds": 2.0,
+      "track_history_seconds": 2.5
+    }
+  },
+  "artifacts": {
+    "video": "annotated.mp4",
+    "poster": "poster.jpg",
+    "dashboard": "dashboard.html",
+    "frames_csv": "frames.csv",
+    "events_csv": "events.csv",
+    "summary_json": "summary.json"
+  }
+}

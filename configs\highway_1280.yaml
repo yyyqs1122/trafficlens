@@ -1,0 +1,100 @@
+﻿# TrafficLens demo scenario: elevated view of a six-lane divided highway.
+# All coordinates are expressed in the 1280x720 reference frame and are scaled
+# automatically if the processed frame size differs.
+name: "Highway A-01 · 六车道双向高速场景"
+coordinate_space: [1280, 720]
+process_width: 1280
+frame_stride: 1
+
+model:
+  weights: yolo11n.pt
+  confidence: 0.35
+  iou: 0.50
+  imgsz: 960
+  classes: [2, 3, 5, 7]   # COCO: car, motorcycle, bus, truck
+  tracker: bytetrack.yaml
+  device: cpu
+
+# Each zone is a lane polygon. Vehicles are assigned to a lane by the
+# bottom-centre point (ground contact) of their bounding box.
+zones:
+  - id: L1
+    name: "左侧来向 · 外侧车道"
+    polygon: [[460, 235], [495, 235], [200, 720], [0, 720]]
+    capacity: 2
+    allowed_directions: ["Toward"]
+    speed_limit_kmh: 85
+  - id: L2
+    name: "左侧来向 · 中间车道"
+    polygon: [[495, 235], [528, 235], [430, 720], [200, 720]]
+    capacity: 2
+    allowed_directions: ["Toward"]
+    speed_limit_kmh: 95
+  - id: L3
+    name: "左侧来向 · 内侧车道"
+    polygon: [[528, 235], [576, 233], [592, 720], [430, 720]]
+    capacity: 2
+    allowed_directions: ["Toward"]
+    speed_limit_kmh: 100
+  - id: R1
+    name: "右侧去向 · 内侧车道"
+    polygon: [[606, 235], [621, 235], [1023, 720], [748, 720]]
+    capacity: 2
+    allowed_directions: ["Away"]
+    speed_limit_kmh: 100
+  - id: R2
+    name: "右侧去向 · 中间车道"
+    polygon: [[621, 235], [633, 235], [1267, 720], [1023, 720]]
+    capacity: 2
+    allowed_directions: ["Away"]
+    speed_limit_kmh: 95
+  - id: R3
+    name: "右侧去向 · 外侧车道"
+    polygon: [[633, 235], [648, 235], [1280, 612], [1280, 720], [1267, 720]]
+    capacity: 2
+    allowed_directions: ["Away"]
+    speed_limit_kmh: 85
+
+# Virtual count lines. A vehicle is counted once per line when its ground
+# anchor crosses from one side to the other within the line segment.
+# positive_direction = crossing from the right side to the left side of P1->P2
+# (i.e. cross product changes from negative to positive), which is downward in
+# image coordinates for these horizontal lines ("Toward" the camera).
+lines:
+  - id: LA
+    name: "LA"
+    p1: [160, 560]
+    p2: [602, 560]
+    positive_direction: "Toward"
+    negative_direction: "Away"
+  - id: RB
+    name: "RB"
+    p1: [689, 520]
+    p2: [1158, 520]
+    positive_direction: "Toward"
+    negative_direction: "Away"
+
+speed:
+  enabled: true
+  window_seconds: 0.8
+  min_interval_seconds: 0.25
+  smoothing: 0.45
+  max_kmh: 160
+  # Four ground-plane correspondences: 3 lanes x 3.6 m = 10.8 m wide,
+  # 90 m longitudinal segment between y=300 and y=560 on the left carriageway
+  # (scale assumed from typical motorway lane geometry; see report limitations).
+  homography:
+    image_points: [[398, 300], [583, 300], [596, 560], [154, 560]]
+    world_points: [[0, 0], [10.8, 0], [10.8, 90], [0, 90]]
+
+analytics:
+  free_flow_kmh: 80
+  congestion_thresholds: [0.30, 0.60]
+  congestion_weights: [0.55, 0.45]
+  speeding_tolerance_kmh: 10
+  speeding_min_streak: 4
+  speeding_min_y_ratio: 0.50
+  track_ttl_seconds: 6.0
+  max_crossing_gap_seconds: 2.0
+  track_history_seconds: 2.5
+
