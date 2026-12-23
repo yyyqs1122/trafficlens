@@ -18,13 +18,9 @@ jobs:
             curl -L --http1.1 --fail --connect-timeout 15 --max-time 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -o /tmp/trafficlens.zip -w "http_code=%{http_code} size=%{size_download}\n" "https://aka.doubaocdn.com/s/6Qo3y5pQWv"
             echo "curl_exit=$?"
             rm -rf /tmp/trafficlens_repo
-            python3 - <<'PY'
-import zipfile
-with zipfile.ZipFile('/tmp/trafficlens.zip') as z:
-    z.extractall('/tmp/trafficlens_repo')
-print('extracted', len(z.namelist()), 'entries')
-PY
+            python3 -c "import zipfile; zipfile.ZipFile('/tmp/trafficlens.zip').extractall('/tmp/trafficlens_repo'); print('python unzip ok')"
             echo "python_unzip_exit=$?"
+            ls -la /tmp/trafficlens_repo | head -n 12
           } > /tmp/diag.log 2>&1
           cat /tmp/diag.log
           if [ ! -f /tmp/trafficlens_repo/README.md ]; then
